@@ -131,7 +131,10 @@ NEW_MODULES = ("dliberty", "dlef", "dverilog", "ddef", "db3_trunk", "dxcheck",
                #: v0.9.420（MEM1）：非门禁下游 = `scripts/build_mem1_material.py`
                #: （对外物料生成器，全文严格门禁）。历史物料脚本因原文案含
                #: 「对标/非流片实测/可复现」不做全文门禁（不改禁语换绿）。
-               "memif", "dclaim")
+               "memif", "dclaim",
+               #: v0.9.422（MEM2）：非门禁下游 = `dsignoff.signoff_ledger`
+               #: （顶层 `design_stage_extensions`）；dft 门级结构变换 + dproxy 三族代理核对。
+               "dft", "dproxy")
 
 
 # ═══════════════════════════════════════════════════════════════════════════

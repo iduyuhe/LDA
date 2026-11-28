@@ -1294,6 +1294,32 @@ ECORE_CAPABILITY_MANIFEST = [
         "introduced_by": "MEM1.1 (v0.9.421)",
         "guard": "run_ecore_m1_smoke.py",
     },
+    {
+        "capability": "门级网表**结构变换**：fanout≥2 网分级插 `BUF`（穷举逻辑等价机核，"
+                      "BUF→INV 反例必破）+ DFF 的 D 端插 `MUX2` 扫描链（SE 语义 + "
+                      "N 级移位守恒）；补 `dsynth` 声明的 buffer insertion / DFT 缺口；"
+                      "**不报故障覆盖率/可观测性百分比、不声称 DFT 签核**；"
+                      "`claimable=False`；非门禁下游 = `dsignoff.signoff_ledger`",
+        "module": "lda_l2.ecore.dft",
+        "symbols": ["PREREG_DFT", "CLAIMABLE", "fanout_report", "insert_buffers",
+                    "nl_equiv", "scan_cell_q", "shift_chain", "insert_scan_chain",
+                    "self_check"],
+        "introduced_by": "MEM2 (v0.9.422)",
+        "guard": "run_ecore_m2_smoke.py",
+    },
+    {
+        "capability": "三族**显式假设闭式代理核对**（与 memif 同构：守恒+通式退特例+反例判红）："
+                      "宏模型二阶 RC（tau2→0 退化为已实现一阶）、3D 热阻链（ΔT=P·ΣR，"
+                      "N 层逐层累加）、DRAM 行为（电荷分享 ΔV 单调 + 刷新窗口守恒）；"
+                      "**只出代理/行为级预算，不建模器件物理、不出签核、不报吞吐能效**；"
+                      "`claimable=False`；非门禁下游 = `dsignoff.signoff_ledger`",
+        "module": "lda_l2.ecore.dproxy",
+        "symbols": ["PREREG_PROXY", "CLAIMABLE", "rc1_step", "rc2_step",
+                    "thermal_chain", "stack_top_temp", "charge_share_dv",
+                    "refresh_interval_us", "proxy_cases", "self_check"],
+        "introduced_by": "MEM2 (v0.9.422)",
+        "guard": "run_ecore_m2_smoke.py",
+    },
 ]
 
 

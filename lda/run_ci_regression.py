@@ -1413,6 +1413,9 @@ CORE_SMOKES: List[str] = [
     # MEM1 对外声明门禁（v0.9.420）：闭式核对三态 + 物料禁语/通式回算 + 三处 fail-closed。
     # 30 判据（14 判据 + 14 突变探针 + 2 还原）；纯标准库 · 实测 <1s · claimable=False。
     "run_ecore_m1_smoke.py",
+    # MEM2 结构变换 + 代理核对门禁（v0.9.422）：dft 穷举等价/移位守恒 + dproxy 三族退化守恒。
+    # 23 判据（含反例与护栏）；纯标准库 · 实测 <1s · claimable=False。
+    "run_ecore_m2_smoke.py",
     # 🔴 电子计算芯片案例卡 WebUI 门禁（E 征程收官 · D-155）：守 /api/ecore_demo 只读案例卡的诚实边界
     # （verdict 恒 DESIGN_VERIFIED / 不报 fabricated 能效 TOPS-TOPS-W / 规模按「可建模可验证容量」解读 /
     # landmark 仅背景坐标），跨源一致性（模块↔API 参考↔routes），含突变探针（破坏诚实边界/清空 landmark
@@ -3387,6 +3390,8 @@ _BUILTIN_TIMEOUT_OVERRIDE = {
     "run_ecore_s13_smoke.py": 120.0,
     # MEM1 对外声明门禁（v0.9.420）· 实测上界 <1s（@本机）
     "run_ecore_m1_smoke.py": 120.0,
+    # MEM2 结构变换 + 代理核对门禁（v0.9.422）· 实测上界 <1s（@本机）
+    "run_ecore_m2_smoke.py": 120.0,
     # 基础复用度量门禁（S5 · R1/R2/R3 + 冻结债务表）· 实测上界 <30s（@本机）
     "run_ecore_reuse_metrics_smoke.py": 120.0,
     # E 征程收官 · 电子计算芯片案例卡 WebUI 门禁（D-155）· 实测上界 0.1s（单测）

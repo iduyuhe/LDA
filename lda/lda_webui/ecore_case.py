@@ -1639,9 +1639,10 @@ def case_card(repo_root: Optional[str] = None) -> Dict[str, Any]:
             # v0.9.402（P2）：`dkdrive` 进包 ⇒ 模块数 81→82、能力条目 83→84。
             # v0.9.410（F1）：`dbench` 进包 ⇒ 模块数 82→83、能力条目 84→85。
             # MEM1：memif + dclaim 进包 ⇒ 模块数 84→86、能力条目 86→88；门禁 75→76。
-            "modules": 86,               # ecore 包内模块数（不含 __init__.py；F1 dbench · F3 dcts）
-            "capability_modules": 88,    # 登记进 ECORE_CAPABILITY_MANIFEST 的能力条目数
-            "entrypoints": 76,           # 常驻门禁数（lda/run_ecore_*_smoke.py，含 S2–S13 + 复用度量 · MEM1）
+            # MEM2：dft + dproxy 进包 ⇒ 模块数 86→88、能力条目 88→90；门禁 76→77。
+            "modules": 88,               # ecore 包内模块数（不含 __init__.py；F1 dbench · F3 dcts）
+            "capability_modules": 90,    # 登记进 ECORE_CAPABILITY_MANIFEST 的能力条目数
+            "entrypoints": 77,           # 常驻门禁数（lda/run_ecore_*_smoke.py，含 S2–S13 + 复用度量 · MEM2）
                                          # 🔴 这三个数由 `run_ecore_case_smoke` B6c 与
                                          #   **文件系统 + manifest 独立对拍**（此前是硬编码对硬编码）。
             "modules_dir": "lda/lda_l2/ecore/",

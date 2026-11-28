@@ -502,6 +502,27 @@ def signoff_ledger(report, netlist=None):
     except Exception as exc:                       # noqa: BLE001
         out["external_claim_boundary"] = {"error": "%s: %s" % (type(exc).__name__, exc)}
 
+    # 🔴 v0.9.422（MEM2）：结构变换 + 代理核对的**包内真消费者**（复用度量 M2 零入度约束）。
+    #   只加顶层诊断键、不动 rows / 主链九数；claimable=False，不产对外断言。
+    try:
+        from . import dft as _DFT
+        from . import dproxy as _PX
+        _ok_dft, _det_dft = _DFT.self_check()
+        _ok_px, _det_px = _PX.self_check()
+        out["design_stage_extensions"] = {
+            "scope": "DIAGNOSTIC_ONLY",
+            "in_blocking": False,
+            "claimable": False,
+            "dft": {"prereg": len(_DFT.PREREG_DFT), "self_check_ok": _ok_dft,
+                    "detail": _det_dft,
+                    "not_claimed": "结构变换+逻辑等价，不报故障覆盖率/DFT 签核"},
+            "proxy": {"prereg": len(_PX.PREREG_PROXY), "self_check_ok": _ok_px,
+                      "detail": _det_px, "projection": _PX.proxy_cases(),
+                      "not_claimed": "显式假设代理/行为级，不出签核/吞吐能效"},
+        }
+    except Exception as exc:                       # noqa: BLE001
+        out["design_stage_extensions"] = {"error": "%s: %s" % (type(exc).__name__, exc)}
+
     # 🔴 v0.9.409（F0-1）：**漏电入报表** —— `ileak_na_per_tr` 此前**零消费**
     #   （审计脚本 E08 实测：产品链里只有 `dcell.py` 的定义处，没有任何消费者）。
     #   功耗域因此只有动态功耗、没有静态功耗，而「1340 门控制壳的漏电」是必答项。
